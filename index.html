@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DARKNET CONTROL X</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#020704;color:#00ff66;
+ font-family:monospace;overflow-x:hidden;
+}
+header{
+ height:65px;border-bottom:1px solid #00ff6644;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 18px;background:#06120b;
+}
+.logo{font-size:20px;font-weight:bold;text-shadow:0 0 12px #00ff66}
+.status{font-size:11px;color:#00ff66}
+main{display:flex;min-height:calc(100vh - 65px)}
+nav{
+ width:180px;background:#061009;
+ border-right:1px solid #00ff6644;padding:12px;
+ flex-shrink:0;
+}
+nav button{
+ display:block;width:100%;padding:14px 9px;margin-bottom:7px;
+ background:#091b10;color:#00ff66;border:1px solid #124b27;
+ text-align:left;font-family:monospace;cursor:pointer;
+}
+nav button:hover,.active{background:#00ff6622!important}
+.content{padding:17px;flex:1;min-width:0}
+.panel{
+ background:#07120b;border:1px solid #14552c;
+ padding:15px;margin-bottom:13px;border-radius:5px;
+ box-shadow:0 0 12px #00ff6609;
+}
+h2{font-size:16px;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{
+ background:#091b10;border:1px solid #16532b;
+ padding:15px;text-align:center;cursor:pointer;
+}
+.card:hover{border-color:#00ff66;box-shadow:0 0 12px #00ff6633}
+button,input{
+ font-family:monospace;
+}
+.action{
+ background:#00ff66;color:#001b09;border:0;
+ padding:11px;font-weight:bold;cursor:pointer;
+}
+input{
+ width:100%;padding:12px;background:#020704;
+ border:1px solid #00ff66;color:#00ff66;margin:8px 0;
+}
+#terminal{
+ height:180px;overflow:auto;background:#000;
+ padding:12px;color:#00ff66;font-size:12px;
+ white-space:pre-wrap;
+}
+iframe{width:100%;height:280px;border:1px solid #00ff66}
+.small{font-size:11px;color:#75bd8d}
+@media(max-width:600px){
+ nav{width:120px;padding:7px}
+ nav button{font-size:10px;padding:11px 5px}
+ .content{padding:9px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ header{padding:0 10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">◈ DARKNET CONTROL X</div>
+ <div class="status">● SISTEMA ONLINE</div>
+</header>
+
+<main>
+<nav>
+ <button onclick="show('home',this)" class="active">⌂ INÍCIO</button>
+ <button onclick="show('tv',this)">▣ TELEVISÃO</button>
+ <button onclick="show('radio',this)">♫ RÁDIOS</button>
+ <button onclick="show('maps',this)">◎ MAPAS</button>
+ <button onclick="show('tools',this)">⚙ FERRAMENTAS</button>
+ <button onclick="show('terminal',this)">⌘ TERMINAL</button>
+ <button onclick="show('security',this)">♢ SEGURANÇA</button>
+</nav>
+
+<section class="content">
+
+<div id="home" class="page">
+ <div class="panel">
+  <h2>◈ CENTRAL DE COMANDO</h2>
+  <p>Bem-vindo ao DARKNET CONTROL X.</p>
+  <p class="small">PAINEL DE ACESSO MULTIFERRAMENTAS</p>
+ </div>
+ <div class="grid">
+  <div class="card" onclick="show('tv')">📺<p>TV AO VIVO</p></div>
+  <div class="card" onclick="show('radio')">📻<p>RÁDIOS</p></div>
+  <div class="card" onclick="show('maps')">🗺️<p>MAPAS</p></div>
+  <div class="card" onclick="show('tools')">⚙️<p>FERRAMENTAS</p></div>
+  <div class="card" onclick="show('terminal')">💻<p>TERMINAL</p></div>
+  <div class="card" onclick="show('security')">🔐<p>SEGURANÇA</p></div>
+ </div>
+</div>
+
+<div id="tv" class="page" hidden>
+ <div class="panel">
+  <h2>▣ CENTRAL DE TELEVISÃO</h2>
+  <p>Escolha uma plataforma de transmissão oficial:</p>
+  <div class="grid">
+   <div class="card" onclick="openLink('https://www.youtube.com/')">▶<p>YouTube</p></div>
+   <div class="card" onclick="openLink('https://www.pluto.tv/')">📺<p>Pluto TV</p></div>
+   <div class="card" onclick="openLink('https://www.band.uol.com.br/')">📡<p>Band</p></div>
+   <div class="card" onclick="openLink('https://www.sbt.com.br/')">📡<p>SBT</p></div>
+   <div class="card" onclick="openLink('https://www.tvbrasil.ebc.com.br/')">📡<p>TV Brasil</p></div>
+   <div class="card" onclick="openLink('https://globoplay.globo.com/')">📡<p>Globoplay</p></div>
+  </div>
+  <p class="small">A disponibilidade de transmissões depende da plataforma e da região.</p>
+ </div>
+</div>
+
+<div id="radio" class="page" hidden>
+ <div class="panel">
+  <h2>♫ CENTRAL DE RÁDIO</h2>
+  <p>Encontre estações de rádio pela internet.</p>
+  <button class="action" onclick="openLink('https://www.radio-browser.info/')">ABRIR DIRETÓRIO DE RÁDIOS</button>
+  <p class="small">Escolha sua cidade no diretório.</p>
+ </div>
+</div>
+
+<div id="maps" class="page" hidden>
+ <div class="panel">
+  <h2>◎ MAPAS E EXPLORAÇÃO</h2>
+  <button class="action" onclick="openLink('https://www.openstreetmap.org/')">ABRIR MAPA</button>
+  <button class="action" onclick="openLink('https://www.google.com/maps')">GOOGLE MAPS</button>
+  <button class="action" onclick="openLink('https://www.google.com/earth/')">GOOGLE EARTH</button>
+ </div>
+</div>
+
+<div id="tools" class="page" hidden>
+ <div class="panel">
+  <h2>⚙ FERRAMENTAS</h2>
+  <div class="grid">
+   <div class="card" onclick="openLink('https://ipinfo.io/')">🌐<p>Meu IP</p></div>
+   <div class="card" onclick="openLink('https://speed.cloudflare.com/')">⚡<p>Teste de internet</p></div>
+   <div class="card" onclick="openLink('https://haveibeenpwned.com/')">🔎<p>Verificar e-mail</p></div>
+   <div class="card" onclick="openLink('https://www.timeanddate.com/')">🕒<p>Relógio mundial</p></div>
+   <div class="card" onclick="openLink('https://www.wolframalpha.com/')">🧠<p>Calculadora avançada</p></div>
+   <div class="card" onclick="openLink('https://web.whatsapp.com/')">💬<p>WhatsApp Web</p></div>
+  </div>
+ </div>
+</div>
+
+<div id="security" class="page" hidden>
+ <div class="panel">
+  <h2>♢ CENTRAL DE SEGURANÇA</h2>
+  <p>Verifique a força de uma senha localmente.</p>
+  <input id="password" type="password" placeholder="Digite uma senha para testar">
+  <button class="action" onclick="checkPass()">ANALISAR</button>
+  <p id="result"></p>
+  <p class="small">Não compartilhe sua senha. O teste acontece no navegador.</p>
+ </div>
+</div>
+
+<div id="terminal" class="page" hidden>
+ <div class="panel">
+  <h2>⌘ TERMINAL VIRTUAL</h2>
+  <div id="terminalOutput">DARKNET X TERMINAL v1.0
+Sistema inicializado...
+Digite HELP para comandos.</div>
+  <input id="command" placeholder="Digite um comando..." onkeydown="if(event.key==='Enter')runCommand()">
+  <button class="action" onclick="runCommand()">EXECUTAR</button>
+ </div>
+</div>
+
+</section>
+</main>
+
+<script>
+function show(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.hidden=true);
+ document.getElementById(id).hidden=false;
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+function openLink(url){window.open(url,'_blank','noopener');}
+function checkPass(){
+ let p=document.getElementById('password').value;
+ let score=0;
+ if(p.length>=8)score++;
+ if(/[A-Z]/.test(p))score++;
+ if(/[0-9]/.test(p))score++;
+ if(/[^A-Za-z0-9]/.test(p))score++;
+ document.getElementById('result').textContent=
+ p.length===0?'Digite uma senha.':
+ 'Resultado: '+['Muito fraca','Fraca','Média','Forte','Muito forte'][score];
+}
+function runCommand(){
+ let input=document.getElementById('command');
+ let out=document.getElementById('terminalOutput');
+ let c=input.value.trim().toLowerCase();
+ if(!c)return;
+ out.textContent+='\n\n> '+c+'\n';
+ let commands={
+ help:'Comandos: help, date, clear, status, about',
+ date:new Date().toLocaleString('pt-BR'),
+ status:'SISTEMA ONLINE | PAINEL OPERACIONAL',
+ about:'DARKNET CONTROL X - Terminal de simulação.'
+ };
+ if(c==='clear')out.textContent='Terminal limpo.';
+ else out.textContent+=commands[c]||'Comando não reconhecido. Digite HELP.';
+ input.value='';
+ out.scrollTop=out.scrollHeight;
+}
+</script>
+</body>
+</html>
